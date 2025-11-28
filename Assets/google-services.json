@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "789432626556",
+    "firebase_url": "https://wordsday-80ce9-default-rtdb.europe-west1.firebasedatabase.app",
+    "project_id": "wordsday-80ce9",
+    "storage_bucket": "wordsday-80ce9.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:789432626556:android:a7ee30595705279d9b48f9",
+        "android_client_info": {
+          "package_name": "com.leargon.wordsday"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDav9C4u8N9jIZwM-YXE2J7zj5elVmjhK4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

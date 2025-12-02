@@ -5368,6 +5368,7 @@ MonoBehaviour:
     hintIndex: 0
     hintCount: 5
   loaderManager: {fileID: 455906155}
+  currentSaveMethod: 1
 --- !u!1 &1508487020
 GameObject:
   m_ObjectHideFlags: 0

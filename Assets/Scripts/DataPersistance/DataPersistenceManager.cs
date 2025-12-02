@@ -7,6 +7,12 @@ using Firebase;
 using Firebase.Extensions;
 using Firebase.Database;
 
+public enum SaveMethod
+{
+    File,
+    Firebase
+}
+
 public class DataPersistenceManager : MonoBehaviour
 {
 
@@ -24,6 +30,8 @@ public class DataPersistenceManager : MonoBehaviour
     private const string storageMethod = "firebase";
     //private const string storageMethod = "file";
     public FirebaseLoaderManager loaderManager;
+
+    [SerializeField] private SaveMethod currentSaveMethod;
 
     public static DataPersistenceManager instance { get; private set; }
 
@@ -47,17 +55,29 @@ public class DataPersistenceManager : MonoBehaviour
 
         Debug.Log("Firebase готов Ч можно загружать пользовательские данные");
 
-        switch (storageMethod)
+        switch (currentSaveMethod)
         {
-            case "file":
+            case SaveMethod.File:
                 dataHandler = new FileDataHandler(Application.persistentDataPath, fileName, useEncryption);
                 break;
-            case "firebase":
+            case SaveMethod.Firebase:
                 dataHandler = new FirebaseDatahandler();
                 break;
             default:
                 break;
         }
+
+        //switch (storageMethod)
+        //{
+        //    case "file":
+        //        dataHandler = new FileDataHandler(Application.persistentDataPath, fileName, useEncryption);
+        //        break;
+        //    case "firebase":
+        //        dataHandler = new FirebaseDatahandler();
+        //        break;
+        //    default:
+        //        break;
+        //}
 
         //dataHandler = new FileDataHandler(Application.persistentDataPath, fileName, useEncryption);
         //dataHandler = new FirebaseDatahandler();
@@ -73,26 +93,26 @@ public class DataPersistenceManager : MonoBehaviour
         //Debug.Log("DataLoader отписан от OnFirebaseInitialized.");
     }
 
-    private void OnFirebaseReady()
-    {
-        switch (storageMethod)
-        {
-            case "file":
-                dataHandler = new FileDataHandler(Application.persistentDataPath, fileName, useEncryption);
-                break;
-            case "firebase":
-                dataHandler = new FirebaseDatahandler();
-                break;
-            default:
-                break;
-        }
+    //private void OnFirebaseReady()
+    //{
+    //    switch (storageMethod)
+    //    {
+    //        case "file":
+    //            dataHandler = new FileDataHandler(Application.persistentDataPath, fileName, useEncryption);
+    //            break;
+    //        case "firebase":
+    //            dataHandler = new FirebaseDatahandler();
+    //            break;
+    //        default:
+    //            break;
+    //    }
 
-        //dataHandler = new FileDataHandler(Application.persistentDataPath, fileName, useEncryption);
-        //dataHandler = new FirebaseDatahandler();
+    //    //dataHandler = new FileDataHandler(Application.persistentDataPath, fileName, useEncryption);
+    //    //dataHandler = new FirebaseDatahandler();
 
-        dataPersistenceObjects = FindAllDataPersistenceObjects();
-        LoadGame();
-    }
+    //    dataPersistenceObjects = FindAllDataPersistenceObjects();
+    //    LoadGame();
+    //}
 
     public void NewGame()
     {
@@ -139,7 +159,7 @@ public class DataPersistenceManager : MonoBehaviour
         //});
         loaderManager.ShowLoader();
 
-        await InitilizeManager.FirebaseReady;
+        //await InitilizeManager.FirebaseReady;
 
         GameData data = await dataHandler.LoadUserDataAsync();
 

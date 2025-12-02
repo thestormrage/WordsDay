@@ -119,14 +119,17 @@ public class FileDataHandler : IDataHandler
         onComplete?.Invoke(data);
     }
 
-    public Task<GameData> LoadUserDataAsync()
+    public async Task<GameData> LoadUserDataAsync()
     {
-        throw new NotImplementedException();
+        GameData  data = Load();
+        EventManager.OnDataLoaded();
+
+        return data;
     }
 
 
-    Task IDataHandler.SaveAsync(GameData gameData)
+    public async Task SaveAsync(GameData gameData)
     {
-        throw new NotImplementedException();
+        Save(gameData);
     }
 }

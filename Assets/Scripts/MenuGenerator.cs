@@ -31,6 +31,8 @@ public class MenuGenerator : MonoBehaviour, IDataPersistence
 
     private string[] wordList;
 
+    [SerializeField] AudioSource _menuButtonSound;
+
     private void Awake()
     {
         Debug.Log("MenuGenerator instance: " + gameObject.GetInstanceID());
@@ -91,6 +93,7 @@ public class MenuGenerator : MonoBehaviour, IDataPersistence
         // Hide/show levels and menus here
         hideMenu();
         startLevel(DataPersistenceManager.instance.gameData.currentLevel);
+        _menuButtonSound.Play();
     }
 
     public void hideMenu()

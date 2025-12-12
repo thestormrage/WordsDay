@@ -14,11 +14,15 @@ public class LetterSetter : MonoBehaviour
     public TMP_Text mainMenuCoinText;
     public TMP_Text levelMenuCoinText;
     public GameObject openNextLetterHintButton;
+    [SerializeField] AudioSource _slotButtonSound;
+    [SerializeField] AudioSource _successWordSound;
 
     void Start()
     {
 
         craftedWord = GameObject.Find("CraftedWord");
+        _slotButtonSound = GameObject.Find("SlotButtonSound").GetComponent<AudioSource>();
+        _successWordSound = GameObject.Find("SuccessWordSound").GetComponent<AudioSource>();
         //craftedWord.transform.GetChild(1).GetComponent<TMP_Text>().text = "";
         // Для чего загрузка слова с подсказки? Чтобы при активированной подсказке и незаконченном уровне можно было видеть открытые буквы
         //if (DataPersistenceManager.instance.gameData.hintIndex > 0)
@@ -63,6 +67,7 @@ public class LetterSetter : MonoBehaviour
         //    CreateMenuItem();
         //}
         CompleteLevel();
+        _slotButtonSound.Play();
     }
 
     public void ActivateMenuItem()
@@ -117,6 +122,7 @@ public class LetterSetter : MonoBehaviour
 
             ActivateMenuItem();
             CreateMenuItem();
+            _successWordSound.Play();
         }
     }
 }

@@ -8,8 +8,8 @@ public class SettingsMenu : MonoBehaviour
 
     void Start()
     {
-        sfxToggle.isOn = AudioManager.Instance.SfxEnabled;
-        musicToggle.isOn = AudioManager.Instance.MusicEnabled;
+        sfxToggle.isOn = AudioManager.Instance.menuButtonSoundEnabled;
+        musicToggle.isOn = AudioManager.Instance.backgroundSoundEnabled;
 
         sfxToggle.onValueChanged.AddListener(OnSfxChanged);
         musicToggle.onValueChanged.AddListener(OnMusicChanged);

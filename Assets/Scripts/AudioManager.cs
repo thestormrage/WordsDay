@@ -5,14 +5,18 @@ public class AudioManager : MonoBehaviour
     public static AudioManager Instance;
 
     [Header("Sources")]
-    [SerializeField] private AudioSource sfxSource;
-    [SerializeField] private AudioSource musicSource;
+    [SerializeField] private AudioSource menuButtonSound;
+    [SerializeField] private AudioSource backgroundSound;
+    [SerializeField] private AudioSource slotButtonSound;
+    [SerializeField] private AudioSource successWordSound;
 
-    private const string SFX_KEY = "SFX_ENABLED";
-    private const string MUSIC_KEY = "MUSIC_ENABLED";
+    private const string MENU_BTN_KEY = "MENU_BTN_ENABLED";
+    private const string BACKGROUND_KEY = "BACKGROUND_ENABLED";
 
-    public bool SfxEnabled { get; private set; }
-    public bool MusicEnabled { get; private set; }
+    public bool menuButtonSoundEnabled { get; private set; }
+    public bool backgroundSoundEnabled { get; private set; }
+    public bool slotButtonSoundEnabled { get; private set; }
+    public bool successWordSoundEnabled { get; private set; }
 
     private void Awake()
     {
@@ -31,33 +35,43 @@ public class AudioManager : MonoBehaviour
 
     void LoadSettings()
     {
-        SfxEnabled = PlayerPrefs.GetInt(SFX_KEY, 1) == 1;
-        MusicEnabled = PlayerPrefs.GetInt(MUSIC_KEY, 1) == 1;
+        menuButtonSoundEnabled = PlayerPrefs.GetInt(MENU_BTN_KEY, 1) == 1;
+        backgroundSoundEnabled = PlayerPrefs.GetInt(BACKGROUND_KEY, 1) == 1;
+        slotButtonSoundEnabled = PlayerPrefs.GetInt(MENU_BTN_KEY, 1) == 1;
+        successWordSoundEnabled = PlayerPrefs.GetInt(MENU_BTN_KEY, 1) == 1;
     }
 
     void ApplySettings()
     {
-        sfxSource.mute = !SfxEnabled;
-        musicSource.mute = !MusicEnabled;
+        menuButtonSound.mute = !menuButtonSoundEnabled;
+        backgroundSound.mute = !backgroundSoundEnabled;
+        slotButtonSound.mute = !slotButtonSoundEnabled;
+        successWordSound.mute = !successWordSoundEnabled;
     }
 
     public void PlaySFX(AudioClip clip)
     {
-        if (!SfxEnabled || clip == null) return;
-        sfxSource.PlayOneShot(clip);
+        if (!menuButtonSoundEnabled || clip == null) return;
+        menuButtonSound.PlayOneShot(clip);
     }
 
     public void SetSfxEnabled(bool enabled)
     {
-        SfxEnabled = enabled;
-        sfxSource.mute = !enabled;
-        PlayerPrefs.SetInt(SFX_KEY, enabled ? 1 : 0);
+        menuButtonSoundEnabled = enabled;
+        menuButtonSound.mute = !enabled;
+
+        slotButtonSoundEnabled = enabled;
+        slotButtonSound.mute = !enabled;
+
+        successWordSoundEnabled = enabled;
+        successWordSound.mute = !enabled;
+        PlayerPrefs.SetInt(MENU_BTN_KEY, enabled ? 1 : 0);
     }
 
     public void SetMusicEnabled(bool enabled)
     {
-        MusicEnabled = enabled;
-        musicSource.mute = !enabled;
-        PlayerPrefs.SetInt(MUSIC_KEY, enabled ? 1 : 0);
+        backgroundSoundEnabled = enabled;
+        backgroundSound.mute = !enabled;
+        PlayerPrefs.SetInt(BACKGROUND_KEY, enabled ? 1 : 0);
     }
 }

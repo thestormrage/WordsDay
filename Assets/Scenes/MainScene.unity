@@ -11841,6 +11841,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 788938804}
     m_Modifications:
+    - target: {fileID: 206476506171139327, guid: 9fa0024ae87fc5b43b17533745218dfa, type: 3}
+      propertyPath: m_Interactable
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 206476506330888408, guid: 9fa0024ae87fc5b43b17533745218dfa, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

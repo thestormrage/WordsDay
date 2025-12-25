@@ -1,0 +1,49 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+public class MissionItemView : MonoBehaviour
+{
+    [SerializeField] private TMP_Text descriptionText;
+    [SerializeField] private TMP_Text progressText;
+    [SerializeField] private Button claimButton;
+
+    private DailyMission mission;
+
+    public void Setup(DailyMission mission)
+    {
+        this.mission = mission;
+
+        UpdateUI();
+    }
+
+    public void UpdateUI()
+    {
+        descriptionText.text = GetDescription();
+        //progressText.text = $"{mission.Progress}/{mission.Target}";
+
+        claimButton.interactable = mission.IsCompleted && !mission.RewardTaken;
+    }
+
+    private string GetDescription()
+    {
+        return mission.Type switch
+        {
+            DailyMissionTypes.GuessWords => "Отгадать 5 слов",
+            DailyMissionTypes.UseHints => "Использовать 5 подсказок",
+            _ => ""
+        };
+    }
+
+    public void OnClaimClicked()
+    {
+        if (!mission.IsCompleted || mission.RewardTaken) return;
+
+        mission.RewardTaken = true;
+        // выдать награду
+
+        UpdateUI();
+    }
+}

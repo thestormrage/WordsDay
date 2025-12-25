@@ -72,7 +72,10 @@ public class Hints : MonoBehaviour
             {
                 DataPersistenceManager.instance.gameData.hintIndex = 0;
             }
-            
+
+            DailyMissionsManager.Instance.OnHintUsed();
+
+
             return;
         }
 

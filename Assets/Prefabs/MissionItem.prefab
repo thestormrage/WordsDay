@@ -423,6 +423,7 @@ GameObject:
   - component: {fileID: 206476506330888408}
   - component: {fileID: 206476506330888406}
   - component: {fileID: 206476506330888409}
+  - component: {fileID: 3963293687368958990}
   m_Layer: 5
   m_Name: MissionItem
   m_TagString: Untagged
@@ -491,6 +492,21 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 2.55
+--- !u!114 &3963293687368958990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 206476506330888411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df1f1c314627abb4da78d8c51b77cb75, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  descriptionText: {fileID: 206476505450012465}
+  progressText: {fileID: 0}
+  claimButton: {fileID: 206476506171139327}
 --- !u!1 &206476506569237654
 GameObject:
   m_ObjectHideFlags: 0

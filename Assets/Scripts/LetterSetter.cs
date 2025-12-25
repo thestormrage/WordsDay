@@ -119,6 +119,7 @@ public class LetterSetter : MonoBehaviour
             hintsButton.GetComponent<Button>().interactable = false;
 
             EventManager.OnCoinCollected();
+            DailyMissionsManager.Instance.OnWordGuessed();
 
             ActivateMenuItem();
             CreateMenuItem();

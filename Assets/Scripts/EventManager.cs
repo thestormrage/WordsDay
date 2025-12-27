@@ -14,6 +14,9 @@ public static class EventManager
     public static event UnityAction DataLoaded;
     public static void OnDataLoaded() => DataLoaded?.Invoke();
 
+    public static event UnityAction<DailyMission> MissionUpdated;
+    public static void OnMissionUpdated(DailyMission mission) => MissionUpdated?.Invoke(mission);
+
 
 
     //public static void CoinCollectedEvent()

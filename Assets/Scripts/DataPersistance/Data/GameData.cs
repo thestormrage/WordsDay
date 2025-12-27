@@ -12,6 +12,9 @@ public class GameData
     public int hintIndex;
     public int hintCount;
 
+    public List<DailyMission> dailyMissions;
+    public string dailyMissionsDate;
+
 
     public GameData()
     {
@@ -21,6 +24,9 @@ public class GameData
         isLevelDone = true;
         hintIndex = 0;
         hintCount = 5;
+
+        dailyMissions = new List<DailyMission>();
+        dailyMissionsDate = System.DateTime.UtcNow.ToString("yyyy-MM-dd");
     }
 
 }

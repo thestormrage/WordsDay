@@ -6,6 +6,7 @@ public class DailyMenuView : MonoBehaviour
 {
     [SerializeField] private MissionItemView missionPrefab;
     [SerializeField] private Transform container;
+    [SerializeField] private Dictionary<DailyMission, MissionItemView> uiMap = new();
 
     //private void OnEnable()
     //{
@@ -14,7 +15,13 @@ public class DailyMenuView : MonoBehaviour
 
     private void Start()
     {
+        EventManager.MissionUpdated += OnMissionUpdated;
         Build();
+    }
+
+    private void OnDestroy()
+    {
+        EventManager.MissionUpdated -= OnMissionUpdated;
     }
 
     private void Build()
@@ -26,6 +33,15 @@ public class DailyMenuView : MonoBehaviour
         {
             var item = Instantiate(missionPrefab, container);
             item.Setup(mission);
+            uiMap.Add(mission, item);
+        }
+    }
+
+    void OnMissionUpdated(DailyMission mission)
+    {
+        if (uiMap.TryGetValue(mission, out var ui))
+        {
+            ui.UpdateUI();
         }
     }
 }

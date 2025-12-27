@@ -1,9 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Reflection;
 using UnityEngine;
 using static DailyMissionTypes;
 
-public class DailyMissionsManager : MonoBehaviour
+public class DailyMissionsManager : MonoBehaviour, IDataPersistence
 {
     public static DailyMissionsManager Instance { get; private set; }
 
@@ -26,6 +27,26 @@ public class DailyMissionsManager : MonoBehaviour
     //{
     //    GenerateDailyMissions();
     //}
+
+    public void LoadData(GameData data)
+    {
+        string today = System.DateTime.UtcNow.ToString("yyyy-MM-dd");
+
+        if (data.dailyMissions == null || data.dailyMissionsDate != today)
+        {
+            GenerateDailyMissions();
+            data.dailyMissionsDate = today;
+        }
+        else
+        {
+            Missions = data.dailyMissions;
+        }
+    }
+
+    public void SaveData(GameData data)
+    {
+        data.dailyMissions = Missions;
+    }
 
     private void GenerateDailyMissions()
     {
@@ -63,6 +84,7 @@ public class DailyMissionsManager : MonoBehaviour
             if (mission.Type == type)
             {
                 mission.AddProgress();
+                EventManager.OnMissionUpdated(mission);
             }
         }
     }

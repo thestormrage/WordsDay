@@ -22,7 +22,7 @@ public class MissionItemView : MonoBehaviour
     public void UpdateUI()
     {
         descriptionText.text = GetDescription();
-        //progressText.text = $"{mission.Progress}/{mission.Target}";
+        UpdateProgressText();
 
         claimButton.interactable = mission.IsCompleted && !mission.RewardTaken;
     }
@@ -45,5 +45,10 @@ public class MissionItemView : MonoBehaviour
         // выдать награду
 
         UpdateUI();
+    }
+
+    public void UpdateProgressText()
+    {
+        progressText.text = $"{mission.Progress}/{mission.Target}";
     }
 }

@@ -9,6 +9,7 @@ public class MissionItemView : MonoBehaviour
     [SerializeField] private TMP_Text descriptionText;
     [SerializeField] private TMP_Text progressText;
     [SerializeField] private Button claimButton;
+    [SerializeField] private GameObject claimedIcon;
 
     private DailyMission mission;
 
@@ -24,7 +25,12 @@ public class MissionItemView : MonoBehaviour
         descriptionText.text = GetDescription();
         UpdateProgressText();
 
-        claimButton.interactable = mission.IsCompleted && !mission.RewardTaken;
+        if (mission.IsCompleted)
+        {
+            claimButton.interactable = mission.IsCompleted && !mission.RewardTaken;
+            claimButton.gameObject.SetActive(false);
+            claimedIcon.SetActive(true);
+        }
     }
 
     private string GetDescription()
@@ -42,7 +48,7 @@ public class MissionItemView : MonoBehaviour
         if (!mission.IsCompleted || mission.RewardTaken) return;
 
         mission.RewardTaken = true;
-        // выдать награду
+        DailyMissionsManager.Instance.ClaimReward(mission);
 
         UpdateUI();
     }

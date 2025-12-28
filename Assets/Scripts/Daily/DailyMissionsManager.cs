@@ -88,4 +88,10 @@ public class DailyMissionsManager : MonoBehaviour, IDataPersistence
             }
         }
     }
+
+    public void ClaimReward(DailyMission mission)
+    {
+        DataPersistenceManager.instance.gameData.coins += mission.RewardCoins;
+        EventManager.OnCoinCollected();
+    }
 }

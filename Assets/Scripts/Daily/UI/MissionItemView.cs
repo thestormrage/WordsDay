@@ -24,10 +24,14 @@ public class MissionItemView : MonoBehaviour
     {
         descriptionText.text = GetDescription();
         UpdateProgressText();
+        claimButton.interactable = false;
 
         if (mission.IsCompleted)
         {
             claimButton.interactable = mission.IsCompleted && !mission.RewardTaken;
+        }
+        if (mission.RewardTaken)
+        {
             claimButton.gameObject.SetActive(false);
             claimedIcon.SetActive(true);
         }

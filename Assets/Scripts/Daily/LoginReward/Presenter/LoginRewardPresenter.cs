@@ -1,18 +1,24 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 using UnityEngine;
 
 public class LoginRewardPresenter : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    [SerializeField] private LoginRewardBootstrap bootstrap;
+    [SerializeField] GameObject dayPrefab;
+    [SerializeField] Transform daysGrid;
+
+    public void Start()
     {
-        
+        GenerateDays();
     }
 
-    // Update is called once per frame
-    void Update()
+    public void GenerateDays()
     {
-        
+        foreach (var day in bootstrap.days)
+        {
+            Instantiate(dayPrefab, daysGrid);
+        }
     }
 }

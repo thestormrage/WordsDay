@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class LoginRewardBootstrap : MonoBehaviour
 {
-    public List<Day> days;
+    public List<Day> days { get; private set; }
 
     private void Awake()
     {
@@ -13,8 +13,8 @@ public class LoginRewardBootstrap : MonoBehaviour
         for (int i = 0; i < 7; i++)
         {
             days.Add(new Day());
-            days[i].rewards = new List<Reward>();
-            days[i].rewards.Add(new Reward(RewardType.Coin,100));
+            //days[i].rewards = new List<Reward>();
+            //days[i].rewards.Add(new Reward(RewardType.Coin,100));
         }
     }
 }

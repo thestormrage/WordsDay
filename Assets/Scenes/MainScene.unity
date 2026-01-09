@@ -7250,7 +7250,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   bootstrap: {fileID: 787878157}
-  dayPrefab: {fileID: 3005454178048328782, guid: 76af31effa18e384a918caeb870f8d2b, type: 3}
+  dayPrefab: {fileID: 8797868627578771170, guid: 76af31effa18e384a918caeb870f8d2b, type: 3}
   daysGrid: {fileID: 364735349}
 --- !u!1 &1238795145
 GameObject:
@@ -12838,7 +12838,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3005454178048328781, guid: 76af31effa18e384a918caeb870f8d2b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 139.11166
+      value: 349.11166
       objectReference: {fileID: 0}
     - target: {fileID: 3005454178048328781, guid: 76af31effa18e384a918caeb870f8d2b, type: 3}
       propertyPath: m_AnchoredPosition.y

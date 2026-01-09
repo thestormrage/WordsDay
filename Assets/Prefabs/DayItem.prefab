@@ -652,6 +652,7 @@ GameObject:
   - component: {fileID: 3005454178048328781}
   - component: {fileID: 3005454178048328779}
   - component: {fileID: 3005454178048328780}
+  - component: {fileID: 8797868627578771170}
   m_Layer: 5
   m_Name: DayItem
   m_TagString: Untagged
@@ -721,6 +722,23 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8797868627578771170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3005454178048328782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a37599faa4112b04b94496029e3f462f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _title: {fileID: 3005454177655739585}
+  _cointRewardQuantity: {fileID: 3005454177166095712}
+  _hintRewardQuantity: {fileID: 3005454178446112149}
+  _claimButton: {fileID: 3005454177015485851}
+  _claimedIcon: {fileID: 3005454178112703403}
 --- !u!1 &3005454178112703403
 GameObject:
   m_ObjectHideFlags: 0

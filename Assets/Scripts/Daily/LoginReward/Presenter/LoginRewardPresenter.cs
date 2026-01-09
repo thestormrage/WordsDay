@@ -6,7 +6,7 @@ using UnityEngine;
 public class LoginRewardPresenter : MonoBehaviour
 {
     [SerializeField] private LoginRewardBootstrap bootstrap;
-    [SerializeField] GameObject dayPrefab;
+    [SerializeField] DayItemView dayPrefab;
     [SerializeField] Transform daysGrid;
 
     public void Start()
@@ -18,7 +18,8 @@ public class LoginRewardPresenter : MonoBehaviour
     {
         foreach (var day in bootstrap.days)
         {
-            Instantiate(dayPrefab, daysGrid);
+            var dayItem = Instantiate(dayPrefab, daysGrid);
+            dayItem.SetCointRewardQuantity(1000);
         }
     }
 }

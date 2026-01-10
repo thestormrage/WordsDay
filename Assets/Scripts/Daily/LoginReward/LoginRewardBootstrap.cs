@@ -12,7 +12,9 @@ public class LoginRewardBootstrap : MonoBehaviour
 
         for (int i = 0; i < 7; i++)
         {
-            days.Add(new Day());
+            var day = new Day();
+            day.dayIndex = i + 1;
+            days.Add(day);
             //days[i].rewards = new List<Reward>();
             //days[i].rewards.Add(new Reward(RewardType.Coin,100));
         }

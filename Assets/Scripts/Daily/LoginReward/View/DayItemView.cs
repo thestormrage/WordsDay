@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -12,6 +13,23 @@ public class DayItemView : MonoBehaviour
     [SerializeField] Button _claimButton;
     [SerializeField] GameObject _claimedIcon;
 
+    public event Action ClaimClicked;
+
+    private void Awake()
+    {
+        _claimButton.onClick.AddListener(OnClaimClicked);
+    }
+
+    private void OnClaimClicked()
+    {
+        ClaimClicked?.Invoke();
+    }
+
+    private void OnDestroy()
+    {
+        _claimButton.onClick.RemoveListener(OnClaimClicked);
+    }
+
     public void SetTitle(string title)
     {
         _title.text = title;
@@ -22,7 +40,7 @@ public class DayItemView : MonoBehaviour
         _cointRewardQuantity.text = cointRewardQuantity.ToString();
     }
 
-    public void SethintRewardQuantity(int hintRewardQuantity)
+    public void SetHintRewardQuantity(int hintRewardQuantity)
     {
         _hintRewardQuantity.text = hintRewardQuantity.ToString();
     }

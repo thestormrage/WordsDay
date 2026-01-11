@@ -45,16 +45,15 @@ public class LoginRewardPresenter : MonoBehaviour
         dayView.SetTitle("День " + day.dayIndex);
         dayView.SetCointRewardQuantity(1000);
         dayView.SetHintRewardQuantity(250);
-        dayView.SetClaimable(true);
-        dayView.SetClaimedIconState(false);
+        dayView.SetClaimable(!day.isClaimed);
+        dayView.SetClaimedIconState(day.isClaimed);
     }
 
     private void OnClaimClicked(Day day)
     {
         //if (!day.isAvailable || day.isClaimed)
         //    return;
-        Debug.Log("Нажали кнопку: " + day.dayIndex);
-
+        
         day.SetClaimed(true);
     }
 }

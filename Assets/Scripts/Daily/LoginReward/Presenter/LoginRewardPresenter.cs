@@ -12,9 +12,12 @@ public class LoginRewardPresenter : MonoBehaviour
 
     private Dictionary<Day, DayItemView> _dayViews = new();
 
+    private List<DayPresenter> _dayPresenters = new List<DayPresenter>();
+
     public void Start()
     {
-        GenerateDays();
+        //GenerateDays();
+        GenerateDaysFromDayPresenters();
     }
 
     public void GenerateDays()
@@ -55,5 +58,40 @@ public class LoginRewardPresenter : MonoBehaviour
         //    return;
         
         day.SetClaimed(true);
+    }
+
+    public void GenerateDaysFromDayPresenters()
+    {
+        // Сначала очищаем старые, если метод вызывается повторно
+        ClearDays();
+
+        foreach (var dayModel in bootstrap.days)
+        {
+            var dayView = Instantiate(dayPrefab, daysGrid);
+
+            // Создаем Презентер для одного дня
+            // Он сам внутри подпишется на события
+            var presenter = new DayPresenter(dayModel, dayView);
+
+            // Сохраняем его в список, чтобы потом можно было отписаться
+            _dayPresenters.Add(presenter);
+        }
+    }
+
+    private void ClearDays()
+    {
+        foreach (var presenter in _dayPresenters)
+        {
+            presenter.Dispose(); // <--- ВОТ ЗДЕСЬ ПРОИСХОДИТ ОТПИСКА
+        }
+        _dayPresenters.Clear();
+
+        // Тут можно еще удалить сами объекты View со сцены, если нужно
+    }
+
+    // Если этот скрипт (Main Presenter) уничтожается (смена сцены и т.д.)
+    private void OnDestroy()
+    {
+        ClearDays();
     }
 }

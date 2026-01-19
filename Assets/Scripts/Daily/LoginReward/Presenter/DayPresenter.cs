@@ -37,8 +37,8 @@ public class DayPresenter : IDisposable
     private void UpdateView()
     {
         _view.SetTitle("Δενό " + _model.dayIndex);
-        _view.SetCointRewardQuantity(1000);
-        _view.SetHintRewardQuantity(250);
+        _view.SetCointRewardQuantity(_model.coinsAmount);
+        _view.SetHintRewardQuantity(_model.hintsAmount);
         _view.SetClaimable(!_model.isClaimed);
         _view.SetClaimedIconState(_model.isClaimed);
     }

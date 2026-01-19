@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Data;
 using UnityEngine;
 using static UnityEditor.Timeline.Actions.MenuPriority;
 
@@ -8,7 +9,9 @@ public class LoginRewardPresenter : MonoBehaviour
 {
     [SerializeField] private LoginRewardBootstrap bootstrap;
     [SerializeField] DayItemView dayPrefab;
+    [SerializeField] DayItemView day7Prefab;
     [SerializeField] Transform daysGrid;
+    [SerializeField] Transform days7Grid;
 
     private Dictionary<Day, DayItemView> _dayViews = new();
 
@@ -67,7 +70,10 @@ public class LoginRewardPresenter : MonoBehaviour
 
         foreach (var dayModel in bootstrap.days)
         {
-            var dayView = Instantiate(dayPrefab, daysGrid);
+            DayItemView prefab = dayModel.Type == DayType.SeventhDay ? day7Prefab : dayPrefab;
+            Transform parent = dayModel.Type == DayType.SeventhDay ? days7Grid : daysGrid;
+            var dayView = Instantiate(prefab, parent);
+
 
             // Создаем Презентер для одного дня
             // Он сам внутри подпишется на события

@@ -940,6 +940,7 @@ GameObject:
   - component: {fileID: 3189466067194631333}
   - component: {fileID: 3189466067194631355}
   - component: {fileID: 3189466067194631354}
+  - component: {fileID: 7223524121312034961}
   m_Layer: 5
   m_Name: Day7Item
   m_TagString: Untagged
@@ -1008,6 +1009,23 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7223524121312034961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3189466067194631332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a37599faa4112b04b94496029e3f462f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _title: {fileID: 3189466066560385767}
+  _cointRewardQuantity: {fileID: 3189466066803973816}
+  _hintRewardQuantity: {fileID: 3189466066361758969}
+  _claimButton: {fileID: 3189466066332320193}
+  _claimedIcon: {fileID: 3189466067343648001}
 --- !u!1 &3189466067343648001
 GameObject:
   m_ObjectHideFlags: 0

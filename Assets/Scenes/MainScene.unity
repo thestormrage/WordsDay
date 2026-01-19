@@ -4577,6 +4577,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2de56f000d8ca7048bd9e02837c8486d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  rewards:
+  - _type: 0
+    _amount: 0
+    coins: 5
+    hints: 6
+  - _type: 0
+    _amount: 0
+    coins: 20
+    hints: 30
+  - _type: 0
+    _amount: 0
+    coins: 20
+    hints: 30
+  - _type: 0
+    _amount: 0
+    coins: 20
+    hints: 30
+  - _type: 0
+    _amount: 0
+    coins: 20
+    hints: 30
+  - _type: 0
+    _amount: 0
+    coins: 20
+    hints: 30
+  - _type: 0
+    _amount: 0
+    coins: 20
+    hints: 30
 --- !u!1 &788938803
 GameObject:
   m_ObjectHideFlags: 0
@@ -7251,7 +7280,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bootstrap: {fileID: 787878157}
   dayPrefab: {fileID: 8797868627578771170, guid: 76af31effa18e384a918caeb870f8d2b, type: 3}
+  day7Prefab: {fileID: 7223524121312034961, guid: c755339effb5f444eb0b338612a29b63, type: 3}
   daysGrid: {fileID: 364735349}
+  days7Grid: {fileID: 1547794955}
 --- !u!1 &1238795145
 GameObject:
   m_ObjectHideFlags: 0
@@ -12876,6 +12907,10 @@ PrefabInstance:
     - target: {fileID: 3189466067194631332, guid: c755339effb5f444eb0b338612a29b63, type: 3}
       propertyPath: m_Name
       value: Day7Item
+      objectReference: {fileID: 0}
+    - target: {fileID: 3189466067194631332, guid: c755339effb5f444eb0b338612a29b63, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3189466067194631333, guid: c755339effb5f444eb0b338612a29b63, type: 3}
       propertyPath: m_Pivot.x

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 
+public enum DayType { Normal, SeventhDay }
+
 [System.Serializable]
 public class Day
 {
@@ -11,6 +13,9 @@ public class Day
     public bool isAvailable;
     public List<Reward> rewards;
     public int streak;
+    public DayType Type = DayType.Normal;
+    public int coinsAmount;
+    public int hintsAmount;
 
     public void SetClaimed(bool isClaimed)
     {

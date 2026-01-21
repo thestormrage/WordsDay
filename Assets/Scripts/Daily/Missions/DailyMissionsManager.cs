@@ -23,11 +23,6 @@ public class DailyMissionsManager : MonoBehaviour, IDataPersistence
         GenerateDailyMissions();
     }
 
-    //private void Start()
-    //{
-    //    GenerateDailyMissions();
-    //}
-
     public void LoadData(GameData data)
     {
         string today = System.DateTime.UtcNow.ToString("yyyy-MM-dd");

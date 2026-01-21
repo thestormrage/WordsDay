@@ -15,6 +15,8 @@ public class GameData
     public List<DailyMission> dailyMissions;
     public string dailyMissionsDate;
 
+    public List<Day> days;
+
 
     public GameData()
     {
@@ -27,6 +29,8 @@ public class GameData
 
         dailyMissions = new List<DailyMission>();
         dailyMissionsDate = System.DateTime.UtcNow.ToString("yyyy-MM-dd");
+
+        days = new List<Day>();
     }
 
 }

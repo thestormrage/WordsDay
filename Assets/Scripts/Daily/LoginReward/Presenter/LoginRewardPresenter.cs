@@ -20,7 +20,18 @@ public class LoginRewardPresenter : MonoBehaviour
     public void Start()
     {
         //GenerateDays();
-        GenerateDaysFromDayPresenters();
+        //GenerateDaysFromDayPresenters();
+
+        // Если данные уже загружены — рисуем сразу
+        if (DataPersistenceManager.instance.isDataLoaded)
+        {
+            GenerateDaysFromDayPresenters();
+        }
+        // Если нет — подписываемся и ждем сигнала
+        else
+        {
+            DataPersistenceManager.instance.OnDaysDataLoaded += GenerateDaysFromDayPresenters;
+        }
     }
 
     public void GenerateDays()
@@ -99,5 +110,6 @@ public class LoginRewardPresenter : MonoBehaviour
     private void OnDestroy()
     {
         ClearDays();
+        DataPersistenceManager.instance.OnDaysDataLoaded -= GenerateDaysFromDayPresenters;
     }
 }

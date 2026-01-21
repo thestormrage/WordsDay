@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class LoginRewardBootstrap : MonoBehaviour
+public class LoginRewardBootstrap : MonoBehaviour, IDataPersistence
 {
     [Header("Настройки наград для каждого дня (ровно 7)")]
     [SerializeField] private List<Reward> rewards;
@@ -33,8 +33,16 @@ public class LoginRewardBootstrap : MonoBehaviour
             }
 
             days.Add(day);
-            //days[i].rewards = new List<Reward>();
-            //days[i].rewards.Add(new Reward(RewardType.Coin,100));
         }
+    }
+
+    public void LoadData(GameData data)
+    {
+        days = data.days;
+    }
+
+    public void SaveData(GameData data)
+    {
+        data.days = days;
     }
 }

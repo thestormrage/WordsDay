@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 using Firebase;
 using Firebase.Extensions;
 using Firebase.Database;
+using System;
 
 public enum SaveMethod
 {
@@ -26,7 +27,7 @@ public class DataPersistenceManager : MonoBehaviour
     //private FileDataHandler dataHandler;
     //private FirebaseDatahandler dataHandler;
     private IDataHandler dataHandler;
-    private bool isDataLoaded = false;
+    public bool isDataLoaded = false;
     private const string storageMethod = "firebase";
     //private const string storageMethod = "file";
     public FirebaseLoaderManager loaderManager;
@@ -34,6 +35,8 @@ public class DataPersistenceManager : MonoBehaviour
     [SerializeField] private SaveMethod currentSaveMethod;
 
     public static DataPersistenceManager instance { get; private set; }
+
+    public event Action OnDaysDataLoaded;
 
     private void Awake()
     {
@@ -169,14 +172,14 @@ public class DataPersistenceManager : MonoBehaviour
 
             this.gameData = data;
 
-            isDataLoaded = true;
-
             // push the loaded data to all other scripts that need it
             foreach (IDataPersistence dataPersistenceObj in dataPersistenceObjects)
             {
                 dataPersistenceObj.LoadData(this.gameData);
             }
+            isDataLoaded = true;
             EventManager.OnDataLoaded();
+            OnDaysDataLoaded?.Invoke();
         }
         else
         {

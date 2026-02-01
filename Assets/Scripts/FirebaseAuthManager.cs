@@ -105,14 +105,14 @@ public class FirebaseAuthManager : MonoBehaviour
                 return;
             }
 
-            //Firebase.Auth.AuthResult result = task.Result; Новая версия Firebase
-            Firebase.Auth.FirebaseUser result = task.Result; // Старая версия Firebase
+            Firebase.Auth.AuthResult result = task.Result; //Новая версия Firebase
+            //Firebase.Auth.FirebaseUser result = task.Result; // Старая версия Firebase
 
-            //if (result != null && result.User != null) Новая версия Firebase
-            if (result != null && result.UserId != null) // Старая версия Firebase
+            if (result != null && result.User != null) //Новая версия Firebase
+            //if (result != null && result.UserId != null) // Старая версия Firebase
             {
-                //userId = result.User.UserId; Новая версия Firebase
-                userId = result.UserId; // Старая версия Firebase
+                userId = result.User.UserId; //Новая версия Firebase
+                //userId = result.UserId; // Старая версия Firebase
 
                 // Передаем в корутину для выполнения в главном потоке
                 StartCoroutine(SaveUserUID(userId));
@@ -149,14 +149,14 @@ public class FirebaseAuthManager : MonoBehaviour
         try
         {
             Debug.Log("NewFirebase.FirebaseAuthManager: Attempting anonymous sign-in...");
-            //AuthResult result = await auth.SignInAnonymouslyAsync();
-            FirebaseUser result = await auth.SignInAnonymouslyAsync();
+            AuthResult result = await auth.SignInAnonymouslyAsync();
+            //FirebaseUser result = await auth.SignInAnonymouslyAsync();
 
-            //if (result != null && result.User != null)
-            if (result != null && result.UserId != null)
+            if (result != null && result.User != null)
+            //if (result != null && result.UserId != null)
             {
-                //userId = result.User.UserId;
-                userId = result.UserId;
+                userId = result.User.UserId;
+                //userId = result.UserId;
                 PlayerPrefs.SetString("UserUID", userId);
                 //        PlayerPrefs.Save(); // Save вызывается автоматически Unity при завершении приложения
                 Debug.Log($"NewFirebase.FirebaseAuthManager: Anonymous sign-in successful. UserUID saved: {userId}");

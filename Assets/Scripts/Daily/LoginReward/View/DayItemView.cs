@@ -53,5 +53,11 @@ public class DayItemView : MonoBehaviour
     public void SetClaimedIconState(bool state)
     {
         _claimedIcon.SetActive(state);
+        _claimButton.gameObject.SetActive(!state);
+    }
+
+    public void SetClaimButtonInteractable(bool interactable)
+    {
+        _claimButton.gameObject.GetComponent<Button>().interactable = interactable;
     }
 }

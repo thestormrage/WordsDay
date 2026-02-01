@@ -33,4 +33,10 @@ public class Day
     {
         DayChanged?.Invoke();
     }
+
+    public void SetIsAvailable(bool isAvailable)
+    {
+        this.isAvailable = isAvailable;
+        UpdateDay();
+    }
 }

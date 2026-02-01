@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -16,6 +17,8 @@ public class GameData
     public string dailyMissionsDate;
 
     public List<Day> days;
+    public int currentStreak;
+    public string lastLoginDate;
 
 
     public GameData()
@@ -28,9 +31,11 @@ public class GameData
         hintCount = 5;
 
         dailyMissions = new List<DailyMission>();
-        dailyMissionsDate = System.DateTime.UtcNow.ToString("yyyy-MM-dd");
+        dailyMissionsDate = DateTime.UtcNow.ToString("yyyy-MM-dd");
 
         days = new List<Day>();
+        currentStreak = 0;
+        lastLoginDate = DateTime.UtcNow.ToString("yyyy-MM-dd");
     }
 
 }

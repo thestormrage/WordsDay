@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -10,6 +11,26 @@ public class LoginRewardBootstrap : MonoBehaviour, IDataPersistence
 
     private void Awake()
     {
+        generateDays();
+    }
+
+    public void LoadData(GameData data)
+    {
+        if (data.days.Count == 0) 
+        {
+            generateDays();
+            return;
+        }
+        days = data.days;
+    }
+
+    public void SaveData(GameData data)
+    {
+        data.days = days;
+    }
+
+    private void generateDays()
+    {
         days = new List<Day>();
 
         for (int i = 0; i < 7; i++)
@@ -17,7 +38,7 @@ public class LoginRewardBootstrap : MonoBehaviour, IDataPersistence
             var day = new Day();
             day.dayIndex = i + 1;
 
-            if(i == 6)
+            if (i == 6)
             {
                 day.Type = DayType.SeventhDay;
             }
@@ -34,15 +55,5 @@ public class LoginRewardBootstrap : MonoBehaviour, IDataPersistence
 
             days.Add(day);
         }
-    }
-
-    public void LoadData(GameData data)
-    {
-        days = data.days;
-    }
-
-    public void SaveData(GameData data)
-    {
-        data.days = days;
     }
 }

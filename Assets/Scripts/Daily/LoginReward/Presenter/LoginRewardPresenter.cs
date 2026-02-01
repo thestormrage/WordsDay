@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -5,7 +6,7 @@ using System.Data;
 using UnityEngine;
 using static UnityEditor.Timeline.Actions.MenuPriority;
 
-public class LoginRewardPresenter : MonoBehaviour
+public class LoginRewardPresenter : MonoBehaviour, IDataPersistence
 {
     [SerializeField] private LoginRewardBootstrap bootstrap;
     [SerializeField] DayItemView dayPrefab;
@@ -16,6 +17,9 @@ public class LoginRewardPresenter : MonoBehaviour
     private Dictionary<Day, DayItemView> _dayViews = new();
 
     private List<DayPresenter> _dayPresenters = new List<DayPresenter>();
+    public LoginRewardService RewardService { get; private set; }
+    public string _lastLoginDate;
+    public int _currentStreak;
 
     public void Start()
     {
@@ -76,8 +80,16 @@ public class LoginRewardPresenter : MonoBehaviour
 
     public void GenerateDaysFromDayPresenters()
     {
-        // Сначала очищаем старые, если метод вызывается повторно
         ClearDays();
+
+        RewardService = new LoginRewardService(bootstrap.days, DataPersistenceManager.instance.gameData.lastLoginDate, DataPersistenceManager.instance.gameData.currentStreak);
+        DateTime lastLoginDate = DateTime.Parse(DataPersistenceManager.instance.gameData.lastLoginDate);
+        int streakDayIndex = RewardService.CheckStreakByLastLoginDate(DataPersistenceManager.instance.gameData.currentStreak, lastLoginDate);
+
+        //_lastLoginDate = DateTime.UtcNow.ToString("yyyy-MM-dd");
+        _currentStreak = streakDayIndex;
+
+
 
         foreach (var dayModel in bootstrap.days)
         {
@@ -85,12 +97,8 @@ public class LoginRewardPresenter : MonoBehaviour
             Transform parent = dayModel.Type == DayType.SeventhDay ? days7Grid : daysGrid;
             var dayView = Instantiate(prefab, parent);
 
+            var presenter = new DayPresenter(dayModel, dayView, RewardService);
 
-            // Создаем Презентер для одного дня
-            // Он сам внутри подпишется на события
-            var presenter = new DayPresenter(dayModel, dayView);
-
-            // Сохраняем его в список, чтобы потом можно было отписаться
             _dayPresenters.Add(presenter);
         }
     }
@@ -99,17 +107,26 @@ public class LoginRewardPresenter : MonoBehaviour
     {
         foreach (var presenter in _dayPresenters)
         {
-            presenter.Dispose(); // <--- ВОТ ЗДЕСЬ ПРОИСХОДИТ ОТПИСКА
+            presenter.Dispose();
         }
         _dayPresenters.Clear();
-
-        // Тут можно еще удалить сами объекты View со сцены, если нужно
     }
 
-    // Если этот скрипт (Main Presenter) уничтожается (смена сцены и т.д.)
     private void OnDestroy()
     {
         ClearDays();
         DataPersistenceManager.instance.OnDaysDataLoaded -= GenerateDaysFromDayPresenters;
+    }
+
+    public void LoadData(GameData data)
+    {
+        _currentStreak = data.currentStreak;
+        _lastLoginDate = data.lastLoginDate;
+    }
+
+    public void SaveData(GameData data)
+    {
+        data.currentStreak = _currentStreak;
+        data.lastLoginDate = DateTime.UtcNow.ToString("yyyy-MM-dd");
     }
 }

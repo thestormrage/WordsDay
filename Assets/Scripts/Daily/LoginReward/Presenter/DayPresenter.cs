@@ -8,19 +8,22 @@ public class DayPresenter : IDisposable
 {
     private readonly Day _model;
     private readonly DayItemView _view;
+    private readonly LoginRewardService _rewardService;
 
     // Конструктор получает пару Модель + View
-    public DayPresenter(Day model, DayItemView view)
+    public DayPresenter(Day model, DayItemView view, LoginRewardService rewardService)
     {
         _model = model;
         _view = view;
+        _rewardService = rewardService;
 
-        // 1. Подписка
         _model.DayChanged += OnModelChanged;
         _view.ClaimClicked += OnViewClicked;
 
-        // Первичная инициализация
+        _rewardService.SetDayByStreak(_model, _rewardService.GetStreak());
+
         UpdateView();
+        
     }
 
     // Обработчик события (теперь это именованный метод!)
@@ -39,8 +42,9 @@ public class DayPresenter : IDisposable
         _view.SetTitle("День " + _model.dayIndex);
         _view.SetCointRewardQuantity(_model.coinsAmount);
         _view.SetHintRewardQuantity(_model.hintsAmount);
-        _view.SetClaimable(!_model.isClaimed);
+        //_view.SetClaimable(_model.isAvailable);
         _view.SetClaimedIconState(_model.isClaimed);
+        _view.SetClaimButtonInteractable(!_model.isClaimed && _model.isAvailable);
     }
 
     // 2. Метод для отписки (обязателен!)

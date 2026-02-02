@@ -84,7 +84,8 @@ public class LoginRewardPresenter : MonoBehaviour, IDataPersistence
 
         RewardService = new LoginRewardService(bootstrap.days, DataPersistenceManager.instance.gameData.lastLoginDate, DataPersistenceManager.instance.gameData.currentStreak);
         DateTime lastLoginDate = DateTime.Parse(DataPersistenceManager.instance.gameData.lastLoginDate);
-        int streakDayIndex = RewardService.CheckStreakByLastLoginDate(DataPersistenceManager.instance.gameData.currentStreak, lastLoginDate);
+        //int streakDayIndex = RewardService.CheckStreakByLastLoginDate(DataPersistenceManager.instance.gameData.currentStreak, lastLoginDate);
+        int streakDayIndex = RewardService.ComputeStreakFromLastLogin();
 
         //_lastLoginDate = DateTime.UtcNow.ToString("yyyy-MM-dd");
         _currentStreak = streakDayIndex;

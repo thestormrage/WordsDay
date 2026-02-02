@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine;
 
 public class LoginRewardService
@@ -31,6 +32,43 @@ public class LoginRewardService
         streak++;
         _currentStreak = streak;
 
+        return _currentStreak;
+    }
+
+    public int ComputeStreakFromLastLogin()
+    {
+        if (string.IsNullOrEmpty(_lastLoginDate))
+        {
+            _currentStreak = 0;
+            return _currentStreak;
+        }
+
+        // Парсим и считаем неопределённую дату как UTC, чтобы не произошло смещения в ToUniversalTime
+        if (!DateTime.TryParse(_lastLoginDate, null, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out DateTime lastLoginDate))
+        {
+            _currentStreak = 0;
+            return _currentStreak;
+        }
+
+        DateTime today = DateTime.UtcNow.Date;
+        DateTime last = lastLoginDate.Date; // уже в UTC благодаря DateTimeStyles
+        int diff = (today - last).Days;
+
+        if (diff == 0)
+        {
+            // Уже заходили сегодня — стрик не меняем
+            return _currentStreak;
+        }
+
+        if (diff == 1)
+        {
+            // Заход вчера => продолжаем стрик: теперь текущий день соответствует next index
+            _currentStreak++;
+            return _currentStreak;
+        }
+
+        // Пропущены дни => сброс стрика
+        _currentStreak = 0;
         return _currentStreak;
     }
 

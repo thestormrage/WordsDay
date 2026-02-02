@@ -23,41 +23,13 @@ public class LoginRewardPresenter : MonoBehaviour, IDataPersistence
 
     public void Start()
     {
-        //GenerateDays();
-        //GenerateDaysFromDayPresenters();
-
-        // Если данные уже загружены — рисуем сразу
         if (DataPersistenceManager.instance.isDataLoaded)
         {
             GenerateDaysFromDayPresenters();
         }
-        // Если нет — подписываемся и ждем сигнала
         else
         {
             DataPersistenceManager.instance.OnDaysDataLoaded += GenerateDaysFromDayPresenters;
-        }
-    }
-
-    public void GenerateDays()
-    {
-        foreach (var day in bootstrap.days)
-        {
-            var dayItem = Instantiate(dayPrefab, daysGrid);
-
-            _dayViews.Add(day, dayItem);
-
-            UpdateView(day, dayItem);
-
-            dayItem.ClaimClicked += () => OnClaimClicked(day);
-            day.DayChanged += () => OnDayChanged(day);
-        }
-    }
-
-    private void OnDayChanged(Day day)
-    {
-        if (_dayViews.TryGetValue(day, out var view))
-        {
-            UpdateView(day, view);
         }
     }
 
@@ -70,21 +42,12 @@ public class LoginRewardPresenter : MonoBehaviour, IDataPersistence
         dayView.SetClaimedIconState(day.isClaimed);
     }
 
-    private void OnClaimClicked(Day day)
-    {
-        //if (!day.isAvailable || day.isClaimed)
-        //    return;
-        
-        day.SetClaimed(true);
-    }
-
     public void GenerateDaysFromDayPresenters()
     {
         ClearDays();
 
         RewardService = new LoginRewardService(bootstrap.days, DataPersistenceManager.instance.gameData.lastLoginDate, DataPersistenceManager.instance.gameData.currentStreak);
         DateTime lastLoginDate = DateTime.Parse(DataPersistenceManager.instance.gameData.lastLoginDate);
-        //int streakDayIndex = RewardService.CheckStreakByLastLoginDate(DataPersistenceManager.instance.gameData.currentStreak, lastLoginDate);
         int streakDayIndex = RewardService.ComputeStreakFromLastLogin();
 
         //_lastLoginDate = DateTime.UtcNow.ToString("yyyy-MM-dd");

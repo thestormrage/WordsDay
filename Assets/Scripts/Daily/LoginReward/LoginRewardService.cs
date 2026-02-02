@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using UnityEngine;
 
 public class LoginRewardService
@@ -20,26 +21,12 @@ public class LoginRewardService
         _currentStreak = currentStreak;
     }
 
-    public int CheckStreakByLastLoginDate(int streak, DateTime lastLoginDate)
-    {
-        DateTime today = DateTime.UtcNow;
-
-        if((today - lastLoginDate).Days > 1 || lastLoginDate == null)
-        {
-            return 0;
-        }
-
-        streak++;
-        _currentStreak = streak;
-
-        return _currentStreak;
-    }
-
     public int ComputeStreakFromLastLogin()
     {
         if (string.IsNullOrEmpty(_lastLoginDate))
         {
             _currentStreak = 0;
+            ResetAllDays();
             return _currentStreak;
         }
 
@@ -47,6 +34,7 @@ public class LoginRewardService
         if (!DateTime.TryParse(_lastLoginDate, null, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out DateTime lastLoginDate))
         {
             _currentStreak = 0;
+            ResetAllDays();
             return _currentStreak;
         }
 
@@ -64,40 +52,52 @@ public class LoginRewardService
         {
             // Заход вчера => продолжаем стрик: теперь текущий день соответствует next index
             _currentStreak++;
+
+            if (_currentStreak >= 7)
+            {
+                _currentStreak = 0;
+                ResetAllDays();
+            }
+
             return _currentStreak;
         }
 
         // Пропущены дни => сброс стрика
         _currentStreak = 0;
+        ResetAllDays();
         return _currentStreak;
     }
 
     public void SetDayByStreak(Day day, int streak) {
-        if (streak == 0) {
-            day.isClaimed = false;
-        }
+        // Определяем индекс "текущего дня" для интерфейса.
+        // Если streak == 0 (новый/сброшенный), считаем текущим первый день.
+        int currentIndex = streak <= 0 ? 1 : streak;
 
-        if (day.dayIndex < streak)
+        // Дни с индексом <= currentIndex считаем доступными (можно брать или уже взяли раньше).
+        // Дни с индексом > currentIndex — недоступны (будущие).
+        if (day.dayIndex <= currentIndex)
         {
-            // Прошедшие дни
-            //day.SetClaimed(true);
-            day.SetIsAvailable(false);
-        }
-        else if (day.dayIndex == streak)
-        {
-            // Текущий день
-            //day.SetClaimed(false);
             day.SetIsAvailable(true);
         }
         else
         {
-            // Будущие дни
-            //day.SetClaimed(false);
             day.SetIsAvailable(false);
         }
     }
 
     public int GetStreak() {
         return _currentStreak;
+    }
+
+    public void ResetAllDays()
+    {
+        if (_days == null || _days.Count == 0)
+            return;
+
+        foreach (var d in _days)
+        {
+            d.SetClaimed(false);
+            d.SetIsAvailable(false);
+        }
     }
 }

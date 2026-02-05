@@ -90,4 +90,9 @@ public class HintPopup : MonoBehaviour
         // закрой модалку или обнови UI
         ClosePopup();
     }
+
+    public void UpdateHintQuantity()
+    {
+        quantity.GetComponent<TMP_Text>().text = DataPersistenceManager.instance.gameData.hintCount.ToString();
+    }
 }

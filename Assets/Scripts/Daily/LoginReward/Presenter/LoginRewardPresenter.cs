@@ -13,6 +13,7 @@ public class LoginRewardPresenter : MonoBehaviour, IDataPersistence
     [SerializeField] DayItemView day7Prefab;
     [SerializeField] Transform daysGrid;
     [SerializeField] Transform days7Grid;
+    [SerializeField] HintPopup hintPopup;
 
     private Dictionary<Day, DayItemView> _dayViews = new();
 
@@ -31,15 +32,6 @@ public class LoginRewardPresenter : MonoBehaviour, IDataPersistence
         {
             DataPersistenceManager.instance.OnDaysDataLoaded += GenerateDaysFromDayPresenters;
         }
-    }
-
-    public void UpdateView(Day day, DayItemView dayView)
-    {
-        dayView.SetTitle("День " + day.dayIndex);
-        dayView.SetCointRewardQuantity(1000);
-        dayView.SetHintRewardQuantity(250);
-        dayView.SetClaimable(!day.isClaimed);
-        dayView.SetClaimedIconState(day.isClaimed);
     }
 
     public void GenerateDaysFromDayPresenters()
@@ -63,6 +55,8 @@ public class LoginRewardPresenter : MonoBehaviour, IDataPersistence
 
             var presenter = new DayPresenter(dayModel, dayView, RewardService);
 
+            presenter.RewardClaimed += OnRewardClaimed;
+
             _dayPresenters.Add(presenter);
         }
     }
@@ -71,6 +65,7 @@ public class LoginRewardPresenter : MonoBehaviour, IDataPersistence
     {
         foreach (var presenter in _dayPresenters)
         {
+            presenter.RewardClaimed -= OnRewardClaimed;
             presenter.Dispose();
         }
         _dayPresenters.Clear();
@@ -92,5 +87,22 @@ public class LoginRewardPresenter : MonoBehaviour, IDataPersistence
     {
         data.currentStreak = _currentStreak;
         data.lastLoginDate = DateTime.UtcNow.ToString("yyyy-MM-dd");
+    }
+
+    private void OnRewardClaimed(int coins, int hints)
+    {
+        var gd = DataPersistenceManager.instance.gameData;
+        if (gd == null) return;
+
+        gd.coins += coins;
+        gd.hintCount += hints;
+
+        // Сохраняем изменения
+        DataPersistenceManager.instance.SaveGame();
+
+        // Уведомляем остальную систему. По необходимости расширить EventManager для передачи значений
+        EventManager.OnCoinCollected();
+
+        hintPopup.UpdateHintQuantity();
     }
 }

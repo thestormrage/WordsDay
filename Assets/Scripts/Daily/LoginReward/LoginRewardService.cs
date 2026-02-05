@@ -100,4 +100,29 @@ public class LoginRewardService
             d.SetIsAvailable(false);
         }
     }
+
+    public bool TryClaim(Day day, out int coins, out int hints)
+    {
+        coins = 0;
+        hints = 0;
+
+        if (day == null)
+            return false;
+
+        // Валидируем бизнес-правила: день доступен и ещё не взят
+        if (!day.isAvailable || day.isClaimed)
+            return false;
+
+        // Помечаем как взятое (модель оповестит презентер)
+        day.SetClaimed(true);
+
+        // Готовим вознаграждение
+        coins = day.coinsAmount;
+        hints = day.hintsAmount;
+
+        // Здесь можно добавить дополнительные побочные эффекты,
+        // например логирование, триггеры аналитики и т.д.
+
+        return true;
+    }
 }

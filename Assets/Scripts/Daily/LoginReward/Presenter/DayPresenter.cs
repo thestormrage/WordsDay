@@ -9,8 +9,8 @@ public class DayPresenter : IDisposable
     private readonly Day _model;
     private readonly DayItemView _view;
     private readonly LoginRewardService _rewardService;
+    public event Action<int, int> RewardClaimed;
 
-    //  онструктор получает пару ћодель + View
     public DayPresenter(Day model, DayItemView view, LoginRewardService rewardService)
     {
         _model = model;
@@ -34,7 +34,19 @@ public class DayPresenter : IDisposable
 
     private void OnViewClicked()
     {
-        _model.SetClaimed(true);
+        //_model.SetClaimed(true);
+        // Ћогика: Presenter вызывает сервис, сервис валидирует и помечает день как вз€тый,
+        // возвращает вознаграждение. Presenter публикует результат.
+        if (_rewardService.TryClaim(_model, out int coins, out int hints))
+        {
+            // ”ведомл€ем внешний код, чтобы тот начислил ресурсы и сохранил прогресс
+            RewardClaimed?.Invoke(coins, hints);
+        }
+        else
+        {
+            // Ќе удалось забрать Ч можно логировать или показать окно/тултип
+            Debug.Log("Claim failed: day not available or already claimed.");
+        }
     }
 
     private void UpdateView()

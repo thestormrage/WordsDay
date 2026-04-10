@@ -11,7 +11,10 @@ public class LoginRewardBootstrap : MonoBehaviour, IDataPersistence
 
     private void Awake()
     {
-        generateDays();
+        if(days.Count == 0)
+        {
+            generateDays();
+        }
     }
 
     public void LoadData(GameData data)

@@ -25,7 +25,7 @@ public class LoginRewardService
     {
         if (string.IsNullOrEmpty(_lastLoginDate))
         {
-            _currentStreak = 0;
+            _currentStreak = 1;
             ResetAllDays();
             return _currentStreak;
         }
@@ -33,7 +33,7 @@ public class LoginRewardService
         // Парсим и считаем неопределённую дату как UTC, чтобы не произошло смещения в ToUniversalTime
         if (!DateTime.TryParse(_lastLoginDate, null, DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out DateTime lastLoginDate))
         {
-            _currentStreak = 0;
+            _currentStreak = 1;
             ResetAllDays();
             return _currentStreak;
         }
@@ -53,9 +53,9 @@ public class LoginRewardService
             // Заход вчера => продолжаем стрик: теперь текущий день соответствует next index
             _currentStreak++;
 
-            if (_currentStreak >= 7)
+            if (_currentStreak > 7)
             {
-                _currentStreak = 0;
+                _currentStreak = 1;
                 ResetAllDays();
             }
 
@@ -63,7 +63,7 @@ public class LoginRewardService
         }
 
         // Пропущены дни => сброс стрика
-        _currentStreak = 0;
+        _currentStreak = 1;
         ResetAllDays();
         return _currentStreak;
     }
@@ -71,7 +71,8 @@ public class LoginRewardService
     public void SetDayByStreak(Day day, int streak) {
         // Определяем индекс "текущего дня" для интерфейса.
         // Если streak == 0 (новый/сброшенный), считаем текущим первый день.
-        int currentIndex = streak <= 0 ? 1 : streak;
+        //int currentIndex = streak <= 0 ? 1 : streak;
+        int currentIndex = streak;
 
         // Дни с индексом <= currentIndex считаем доступными (можно брать или уже взяли раньше).
         // Дни с индексом > currentIndex — недоступны (будущие).

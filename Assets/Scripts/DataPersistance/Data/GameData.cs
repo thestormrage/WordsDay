@@ -34,7 +34,7 @@ public class GameData
         dailyMissionsDate = DateTime.UtcNow.ToString("yyyy-MM-dd");
 
         days = new List<Day>();
-        currentStreak = 0;
+        currentStreak = 1;
         lastLoginDate = DateTime.UtcNow.ToString("yyyy-MM-dd");
     }
 

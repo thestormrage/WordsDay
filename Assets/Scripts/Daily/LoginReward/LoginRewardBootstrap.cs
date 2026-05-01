@@ -19,7 +19,7 @@ public class LoginRewardBootstrap : MonoBehaviour, IDataPersistence
 
     public void LoadData(GameData data)
     {
-        if (data.days.Count == 0 || data.currentStreak == 0) 
+        if (data.days.Count == 0) 
         {
             generateDays();
             return;

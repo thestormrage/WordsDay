@@ -17,6 +17,14 @@ public static class EventManager
     public static event UnityAction<DailyMission> MissionUpdated;
     public static void OnMissionUpdated(DailyMission mission) => MissionUpdated?.Invoke(mission);
 
+    // Событие изменения количества монет
+    public static event UnityAction<int> CoinsChanged;
+    public static void OnCoinsChanged(int newValue) => CoinsChanged?.Invoke(newValue);
+
+    // Событие изменения количества подсказок
+    public static event UnityAction<int> HintsChanged;
+    public static void OnHintsChanged(int newValue) => HintsChanged?.Invoke(newValue);
+
 
 
     //public static void CoinCollectedEvent()

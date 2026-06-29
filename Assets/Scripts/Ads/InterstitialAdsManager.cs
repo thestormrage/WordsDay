@@ -1,3 +1,5 @@
+#if UNITY_ANDROID || UNITY_IOS
+
 using UnityEngine;
 using UnityEngine.Advertisements;
 
@@ -105,3 +107,5 @@ public class InterstitialAdsManager : MonoBehaviour,
         }
     }
 }
+
+#endif

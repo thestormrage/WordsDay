@@ -1,4 +1,6 @@
-﻿using System.Collections;
+﻿#if UNITY_ANDROID || UNITY_IOS
+
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -37,3 +39,5 @@ public class BannerVisibilityController : MonoBehaviour
         }
     }
 }
+
+#endif

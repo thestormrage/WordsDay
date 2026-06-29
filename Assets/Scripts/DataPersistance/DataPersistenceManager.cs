@@ -42,21 +42,12 @@ public class DataPersistenceManager : MonoBehaviour
 
     private async void Start()
     {
-        await InitilizeManager.FirebaseReady;
+        // На WebGL этот таск завершится мгновенно. На мобилках - дождется Firebase.
+        //await InitilizeManager.FirebaseReady;
+        Debug.Log("Системы готовы — можно загружать пользовательские данные");
 
-        Debug.Log("Firebase готов — можно загружать пользовательские данные");
-
-        switch (currentSaveMethod)
-        {
-            case SaveMethod.File:
-                dataHandler = new FileDataHandler(Application.persistentDataPath, fileName, useEncryption);
-                break;
-            case SaveMethod.Firebase:
-                dataHandler = new FirebaseDatahandler();
-                break;
-            default:
-                break;
-        }
+        // Фабрика сама решит, какой класс инициализировать в зависимости от платформы
+        dataHandler = DataHandlerFactory.CreateDataHandler(fileName, useEncryption);
 
         LoadGame();
     }

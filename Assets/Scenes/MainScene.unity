@@ -3007,6 +3007,10 @@ MonoBehaviour:
   iosGameId: 5961408
   testMode: 1
   showEveryNLevels: 10
+  gameId: 
+  interstitialAdUnitId: Interstitial_Android
+  levelsCompleted: 0
+  isLoaded: 0
 --- !u!4 &263498389
 Transform:
   m_ObjectHideFlags: 0
@@ -3092,6 +3096,7 @@ MonoBehaviour:
   mainMenu: {fileID: 1870349621}
   levelList: {fileID: 936852386}
   loader: {fileID: 1573777414}
+  isBannerVisible: 0
 --- !u!4 &300576871
 Transform:
   m_ObjectHideFlags: 0
@@ -6441,7 +6446,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   resetButton: {fileID: 1434321799}
-  adsManager: {fileID: 263498388}
 --- !u!1 &798799349
 GameObject:
   m_ObjectHideFlags: 0
@@ -7685,6 +7689,50 @@ MonoBehaviour:
   watchAddButton: {fileID: 1570338229}
   coinText: {fileID: 65440558}
   quantity: {fileID: 1508487020}
+--- !u!1 &995319482
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 995319484}
+  - component: {fileID: 995319483}
+  m_Layer: 0
+  m_Name: GameServices
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &995319483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 995319482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7ae287cb3ab577b449bbe37e9ab3f760, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameServices
+--- !u!4 &995319484
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 995319482}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -79.46379, y: 1066.3337, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1008289356
 GameObject:
   m_ObjectHideFlags: 0
@@ -8893,6 +8941,9 @@ MonoBehaviour:
   androidGameId: 5961409
   iosGameId: 5961408
   testMode: 1
+  adUnitId: Rewarded_Android
+  gameId: 
+  adLoaded: 0
 --- !u!4 &1140044034
 Transform:
   m_ObjectHideFlags: 0
@@ -12278,6 +12329,8 @@ MonoBehaviour:
   iosGameId: 5961408
   testMode: 1
   bannerPosition: 4
+  gameId: 
+  bannerAdUnitId: Banner_Android
 --- !u!4 &1514820188
 Transform:
   m_ObjectHideFlags: 0
@@ -17655,3 +17708,4 @@ SceneRoots:
   - {fileID: 1244725294}
   - {fileID: 729225838}
   - {fileID: 868455757}
+  - {fileID: 995319484}

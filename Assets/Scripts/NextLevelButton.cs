@@ -1,12 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class NextLevelButton : MonoBehaviour
 {
     public GameObject resetButton;
-    public InterstitialAdsManager adsManager;
 
     private Button button;
 
@@ -30,9 +27,7 @@ public class NextLevelButton : MonoBehaviour
 
     private void OnNextLevelClicked()
     {
-        if (adsManager != null)
-        {
-            adsManager.TryShowAdAfterLevel();
-        }
+        GameServices.Instance.Ads.TryShowInterstitial();
+        
     }
 }

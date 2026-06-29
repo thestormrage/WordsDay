@@ -1,3 +1,5 @@
+#if UNITY_ANDROID || UNITY_IOS
+
 using UnityEngine;
 using UnityEngine.Advertisements;
 
@@ -98,3 +100,5 @@ public class RewardedAdsManager : MonoBehaviour, IUnityAdsInitializationListener
     public void OnUnityAdsShowStart(string placementId) { }
     public void OnUnityAdsShowClick(string placementId) { }
 }
+
+#endif

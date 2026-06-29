@@ -37,6 +37,6 @@ UnityConnectSettings:
     m_GameIds:
       AndroidPlayer: 5961409
       iPhonePlayer: 5961408
-    m_GameId: 5961409
+    m_GameId: 
   PerformanceReportingSettings:
     m_Enabled: 0

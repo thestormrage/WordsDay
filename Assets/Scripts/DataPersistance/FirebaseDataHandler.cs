@@ -1,5 +1,5 @@
-using System.Collections;
-using System.Collections.Generic;
+#if UNITY_ANDROID || UNITY_IOS
+
 using UnityEngine;
 using Firebase;
 using Firebase.Database;
@@ -11,81 +11,16 @@ public class FirebaseDatahandler : IDataHandler
 {
     DatabaseReference app = null;
 
-    //void Start()
-    //{
-    //    // Get the root reference location of the database.
-    //    DatabaseReference app = FirebaseDatabase.DefaultInstance.RootReference;
-    //}
-
     public FirebaseDatahandler()
     {
         FirebaseDatabase.DefaultInstance.SetPersistenceEnabled(false);
         app = FirebaseDatabase.DefaultInstance.RootReference;
     }
 
-    //void Awake()
-    //{
-    //    // Подписываемся на событие инициализации Firebase
-    //    InitilizeManager.OnFirebaseInitialized += OnFirebaseReady;
-    //    Debug.Log("DataLoader подписан на OnFirebaseInitialized.");
-    //}
-
-    //void OnDestroy()
-    //{
-    //    // Отписываемся, чтобы избежать утечек памяти
-    //    InitilizeManager.OnFirebaseInitialized -= OnFirebaseReady;
-    //    Debug.Log("DataLoader отписан от OnFirebaseInitialized.");
-    //}
-
-    //private void OnFirebaseReady()
-    //{
-    //    Debug.Log("Firebase готов! DataLoader начинает загрузку данных.");
-
-    //    // Теперь Firebase гарантированно инициализирован, можно безопасно
-    //    // получать ссылки на базы данных и выполнять запросы.
-    //    app = FirebaseDatabase.DefaultInstance.RootReference;
-    //    // docReference = FirebaseFirestore.DefaultInstance.Collection("users").Document("someUserId");
-
-    //    LoadUserData(); // Начинаем загрузку данных
-    //}
-
-    //private async void LoadUserData()
-    //{
-    //    if (app == null)
-    //    {
-    //        Debug.LogError("dbReference не инициализирован. Firebase, возможно, не готов.");
-    //        return;
-    //    }
-
-    //    try
-    //    {
-    //        GameData loadedData = new GameData();
-    //        //DataSnapshot snapshot = await app.Child("users").Child("testUser").GetValueAsync();
-    //        DataSnapshot snapshot = await app.Child("players").Child(PlayerPrefs.GetString("UserUID")).GetValueAsync();
-
-    //        if (snapshot.Exists)
-    //        {
-    //            string json = snapshot.GetRawJsonValue();
-    //            Debug.Log($"Получены данные пользователя: {json}");
-    //            // Десериализация данных в вашу модель
-    //        }
-    //        else
-    //        {
-    //            Debug.Log("Данные пользователя не найдены.");
-    //        }
-    //    }
-    //    catch (System.Exception e)
-    //    {
-    //        Debug.LogError($"Ошибка при загрузке данных пользователя: {e.Message}");
-    //    }
-    //}
-
-
     public GameData Load()
     {
         GameData loadedData = null;
 
-        // Убеждаемся, что ссылка на базу данных инициализирована
         if (app != null)
         {
             var users = app.Child("players").Child(PlayerPrefs.GetString("UserUID")).GetValueAsync().ContinueWithOnMainThread(task => {
@@ -118,7 +53,6 @@ public class FirebaseDatahandler : IDataHandler
     {
         string json = JsonUtility.ToJson(data);
 
-        // Сохраняем данные игрока в Firebase по UID
         app.Child("players").Child(PlayerPrefs.GetString("UserUID")).SetRawJsonValueAsync(json).ContinueWithOnMainThread(task =>
         {
             if (task.IsCompleted)
@@ -135,10 +69,8 @@ public class FirebaseDatahandler : IDataHandler
 
     public void LoadAsync(Action<GameData> onComplete)
     {
-        //GameData loadedData = null;
         GameData loadedData = new GameData();
 
-        // Убеждаемся, что ссылка на базу данных инициализирована
         if (app != null)
         {
             
@@ -147,7 +79,6 @@ public class FirebaseDatahandler : IDataHandler
                 if (task.IsCompleted && task.Result.Exists)
                 {
                     string uid = PlayerPrefs.GetString("UserUID");
-                    //Debug.Log("UID in LoadAsync: " + uid);
                     var localTask = task;
                     Debug.Log($"LoadAsync: userId={uid}, FirebaseApp={FirebaseApp.DefaultInstance}, Database={FirebaseDatabase.DefaultInstance}");
                     if (task.IsCompletedSuccessfully)
@@ -157,16 +88,13 @@ public class FirebaseDatahandler : IDataHandler
 
                     string json = task.Result.GetRawJsonValue();
                     DataSnapshot snapshot = task.Result;
-                    //Debug.Log("Data loaded: " + snapshot.Value);
                     loadedData = JsonUtility.FromJson<GameData>(json);
 
 
                     GameData playerData = JsonUtility.FromJson<GameData>(json);
-                    //Debug.Log($"Player data loaded: {playerData.coins}, Score: {playerData.coins}, Level: {playerData.currentLevel}");
 
                     EventManager.OnDataLoaded();
 
-                    // Передаем данные через коллбэк
                     onComplete?.Invoke(loadedData);
                 }
                 else
@@ -212,7 +140,7 @@ public class FirebaseDatahandler : IDataHandler
 
                 GameData data = JsonUtility.FromJson<GameData>(json);
 
-                EventManager.OnDataLoaded(); // если всё ещё нужно событие
+                EventManager.OnDataLoaded();
 
                 int coins = int.Parse(snapshot.Child("coins").Value.ToString());
                 int level = int.Parse(snapshot.Child("currentLevel").Value.ToString());
@@ -256,3 +184,5 @@ public class FirebaseDatahandler : IDataHandler
     }
 
 }
+
+#endif

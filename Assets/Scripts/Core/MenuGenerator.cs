@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -7,8 +5,6 @@ using System;
 using System.Linq;
 using Random = UnityEngine.Random;
 using System.IO;
-//using Firebase;
-//using Firebase.Extensions;
 
 public class MenuGenerator : MonoBehaviour, IDataPersistence
 {
@@ -18,7 +14,6 @@ public class MenuGenerator : MonoBehaviour, IDataPersistence
     private string word;
     private int letterCount;
     public GameObject mainLevel;
-    //private List<string> wordList = new List<string> { "unity", "game", "development", "script", "anagram" };
     public static string currentWord;
 
     public GameObject resetButton;
@@ -40,35 +35,10 @@ public class MenuGenerator : MonoBehaviour, IDataPersistence
 
     void Start()
     {
-        //FirebaseApp.CheckAndFixDependenciesAsync().ContinueWithOnMainThread(task =>
-        //{
-        //    FirebaseApp app = FirebaseApp.DefaultInstance;
-        //    Debug.Log("Firebase инициализирован.");
-        //});
-
-
         string path = Path.Combine(Application.streamingAssetsPath,"summary.txt");
         var textFile = Resources.Load<TextAsset>("summary");
         var content = textFile.text;
         wordList = content.Split("\n");
-        //wordList = new List<string>(AllWords);
-        //Debug.Log(textFile);
-        // Проверка наличия файла
-        //if (File.Exists(path))
-        //{
-        //    // Чтение всех строк из файла
-        //    wordList = File.ReadAllLines(path);
-        //    Debug.Log(wordList);
-        //    //wordList = Resources.Load<TextAsset>(path);
-
-        //    // Теперь у вас есть массив слов wordList, который вы можете использовать в вашей игре
-        //}
-        //else
-        //{
-        //    Debug.LogError("Файл базы данных не найден!");
-        //}
-
-        //DataPersistenceManager.instance.LoadGame();
        
         for (int i = DataPersistenceManager.instance.gameData.currentLevel; i < DataPersistenceManager.instance.gameData.currentLevel + 10; i++)
         {
@@ -90,7 +60,6 @@ public class MenuGenerator : MonoBehaviour, IDataPersistence
 
     public void OnButtonClick(int level)
     {
-        // Hide/show levels and menus here
         hideMenu();
         startLevel(DataPersistenceManager.instance.gameData.currentLevel);
         _menuButtonSound.Play();
@@ -104,7 +73,6 @@ public class MenuGenerator : MonoBehaviour, IDataPersistence
     public void startLevel(int level)
     {
         mainLevel.SetActive(true);
-        //word = getWord();
         if (!DataPersistenceManager.instance.gameData.isLevelDone)
         {
             word = DataPersistenceManager.instance.gameData.currentWord;
@@ -116,7 +84,6 @@ public class MenuGenerator : MonoBehaviour, IDataPersistence
 
         Debug.Log(word);
         currentWord = word;
-        // Как сохранять текущее слово
         DataPersistenceManager.instance.gameData.currentWord = currentWord;
         letterCount = word.Length;
         setLevelName(level);
@@ -134,12 +101,6 @@ public class MenuGenerator : MonoBehaviour, IDataPersistence
         levelName.GetComponent<TMP_Text>().text = "Уровень " + DataPersistenceManager.instance.gameData.currentLevel;
     }
 
-    //private string getWord()
-    //{
-    //    int randomIndex = Random.Range(0, wordList.Count);
-    //    return wordList[randomIndex];
-    //}
-
     private void loadKeyboard()
     {
 
@@ -154,14 +115,6 @@ public class MenuGenerator : MonoBehaviour, IDataPersistence
 
     private void loadSlots()
     {
-        //GameObject inputField = GameObject.Find("InputField");
-        //foreach (Transform child in inputField.transform)
-        //{
-        //    //Destroy(child.gameObject);
-        //    DestroyImmediate(child.gameObject);
-        //}
-
-        // Для моментального удаления слотов
         for (int i = inputField.transform.childCount - 1; i >= 0; i--)
         DestroyImmediate(inputField.transform.GetChild(i).gameObject);
        
@@ -192,16 +145,13 @@ public class MenuGenerator : MonoBehaviour, IDataPersistence
         data.currentLevel = DataPersistenceManager.instance.gameData.currentLevel;
     }
 
-    // Метод для получения случайного слова заданной длины
     public string GetRandomWordByLength(int length)
     {
         if(wordList != null)
         {
             string[] filteredWords = wordList.Where(word => word.Length == length).ToArray();
-            // Проверка наличия слов указанной длины
             if (filteredWords.Length > 0)
             {
-                // Получение случайного слова из отфильтрованного списка
                 string randomWord = filteredWords[Random.Range(0, filteredWords.Length)];
 
                 return randomWord;
@@ -216,7 +166,6 @@ public class MenuGenerator : MonoBehaviour, IDataPersistence
             Debug.LogWarning("Список слов пуст или не инициализирован!");
             return null;
         }
-        // Фильтрация слов по длине
         
 
         

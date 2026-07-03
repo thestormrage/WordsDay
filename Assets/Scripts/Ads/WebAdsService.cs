@@ -1,5 +1,6 @@
-using UnityEngine;
 using System;
+using UnityEngine;
+using YG;
 
 public class WebAdsService : MonoBehaviour, IAdsService
 {
@@ -10,9 +11,9 @@ public class WebAdsService : MonoBehaviour, IAdsService
 
     public void ShowRewarded(Action onRewardEarned)
     {
-        Debug.Log("[WebAds] Имитация просмотра рекламы. Выдаем награду.");
-        // В будущем здесь можно вызвать SDK Яндекс.Игр или VK
-        onRewardEarned?.Invoke();
+        string id = "coin";
+
+        YG2.RewardedAdvShow(id, onRewardEarned);
     }
 
     public void TryShowInterstitial() { Debug.Log("[WebAds] Пропуск интерстишиала."); }

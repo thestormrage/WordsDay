@@ -38,7 +38,6 @@ public class HintPopup : MonoBehaviour
             EventManager.OnCoinCollected();
             quantity.GetComponent<TMP_Text>().text = DataPersistenceManager.instance.gameData.hintCount.ToString();
             ClosePopup();
-            Debug.Log("Покупка подсказки прошла");
         } else
         {
             Debug.Log("Недостаточно монет!");
@@ -67,7 +66,6 @@ public class HintPopup : MonoBehaviour
 
     void OnRewardEarned()
     {
-        Debug.Log("Player earned reward! Adding 1 hint...");
         DataPersistenceManager.instance.gameData.hintCount++;
         quantity.GetComponent<TMP_Text>().text = DataPersistenceManager.instance.gameData.hintCount.ToString();
         ClosePopup();

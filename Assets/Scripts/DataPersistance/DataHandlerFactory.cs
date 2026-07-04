@@ -11,7 +11,6 @@ public static class DataHandlerFactory
         return new FirebaseDatahandler();
 #else
         // Для ПК билдов или тестов в редакторе используем локальное сохранение в файлы
-        Debug.Log("[Factory] Инициализирован FileDataHandler (локальные файлы)");
         return new FileDataHandler(Application.persistentDataPath, fileName, useEncryption);
 #endif
     }

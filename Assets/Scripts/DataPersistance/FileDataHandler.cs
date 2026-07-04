@@ -56,7 +56,6 @@ public class FileDataHandler : IDataHandler
     public void Save(GameData data) 
     {
         string fullPath = Path.Combine(dataDirPath, dataFileName);
-        Debug.Log(fullPath + " сохранение тут");
         string backupFilePath = fullPath + backupExtension;
         try 
         {
@@ -76,8 +75,6 @@ public class FileDataHandler : IDataHandler
                     writer.Write(dataToStore);
                 }
             }
-
-            Debug.Log(dataToStore + " сохранение тут");
 
         }
         catch (Exception e) 

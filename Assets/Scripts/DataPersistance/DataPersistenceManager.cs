@@ -31,7 +31,6 @@ public class DataPersistenceManager : MonoBehaviour
     {
         if (instance != null)
         {
-            Debug.Log("Found more than one Data Persistence Manager in the scene. Destroying the newest one.");
             Destroy(gameObject);
             return;
         }
@@ -42,11 +41,6 @@ public class DataPersistenceManager : MonoBehaviour
 
     private async void Start()
     {
-        // На WebGL этот таск завершится мгновенно. На мобилках - дождется Firebase.
-        //await InitilizeManager.FirebaseReady;
-        Debug.Log("Системы готовы — можно загружать пользовательские данные");
-
-        // Фабрика сама решит, какой класс инициализировать в зависимости от платформы
         dataHandler = DataHandlerFactory.CreateDataHandler(fileName, useEncryption);
 
         LoadGame();
@@ -64,9 +58,7 @@ public class DataPersistenceManager : MonoBehaviour
         GameData data = await dataHandler.LoadUserDataAsync();
 
         if (data != null)
-        {
-            Debug.Log($"User loaded! Coins: {data.coins}, Level: {data.currentLevel}");
-
+        {   
             this.gameData = data;
 
             foreach (IDataPersistence dataPersistenceObj in dataPersistenceObjects)
@@ -88,8 +80,6 @@ public class DataPersistenceManager : MonoBehaviour
 
     async public void SaveGame()
     {
-        Debug.Log(gameData.currentLevel + " сохранялка");
-
         if (gameData == null)
         {
             Debug.LogWarning("No data was found. A New Game needs to be started before data can be saved.");
@@ -115,12 +105,7 @@ public class DataPersistenceManager : MonoBehaviour
     {
         if (gameData != null && dataHandler != null)
         {
-            Debug.Log("Game paused, saving data...");
             SaveGame();
-        }
-        else
-        {
-            Debug.Log("Game paused, but data not yet loaded. Skipping save.");
         }
     }
 
@@ -128,8 +113,6 @@ public class DataPersistenceManager : MonoBehaviour
     {
         IEnumerable<IDataPersistence> dataPersistenceObjects = FindObjectsOfType<MonoBehaviour>(true)
             .OfType<IDataPersistence>();
-
-        Debug.Log("Найдено объектов IDataPersistence: " + dataPersistenceObjects.Count());
 
         return new List<IDataPersistence>(dataPersistenceObjects);
     }

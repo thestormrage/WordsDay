@@ -28,11 +28,6 @@ public class MenuGenerator : MonoBehaviour, IDataPersistence
 
     [SerializeField] AudioSource _menuButtonSound;
 
-    private void Awake()
-    {
-        Debug.Log("MenuGenerator instance: " + gameObject.GetInstanceID());
-    }
-
     void Start()
     {
         string path = Path.Combine(Application.streamingAssetsPath,"summary.txt");
@@ -82,7 +77,6 @@ public class MenuGenerator : MonoBehaviour, IDataPersistence
             DataPersistenceManager.instance.gameData.isLevelDone = false;
         }
 
-        Debug.Log(word);
         currentWord = word;
         DataPersistenceManager.instance.gameData.currentWord = currentWord;
         letterCount = word.Length;

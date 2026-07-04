@@ -58,22 +58,23 @@ public class DataPersistenceManager : MonoBehaviour
         GameData data = await dataHandler.LoadUserDataAsync();
 
         if (data != null)
-        {   
+        {
             this.gameData = data;
-
-            foreach (IDataPersistence dataPersistenceObj in dataPersistenceObjects)
-            {
-                dataPersistenceObj.LoadData(this.gameData);
-            }
-            isDataLoaded = true;
-            EventManager.OnDataLoaded();
-            OnDaysDataLoaded?.Invoke();
         }
         else
         {
             NewGame();
             Debug.LogWarning("User data is null. Started new game");
         }
+
+        foreach (IDataPersistence dataPersistenceObj in dataPersistenceObjects)
+        {
+            dataPersistenceObj.LoadData(this.gameData);
+        }
+
+        isDataLoaded = true;
+        EventManager.OnDataLoaded();
+        OnDaysDataLoaded?.Invoke();
 
         loaderManager.HideLoader();
     }

@@ -7,11 +7,11 @@ public class LoginRewardBootstrap : MonoBehaviour, IDataPersistence
 {
     [Header("Настройки наград для каждого дня (ровно 7)")]
     [SerializeField] private List<Reward> rewards;
-    public List<Day> days { get; private set; }
+    public List<Day> days { get; private set; } = new List<Day>();
 
     private void Awake()
     {
-        if(days.Count == 0)
+        if(days == null || days.Count == 0)
         {
             generateDays();
         }

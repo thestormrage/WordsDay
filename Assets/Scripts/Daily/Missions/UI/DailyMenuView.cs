@@ -8,11 +8,6 @@ public class DailyMenuView : MonoBehaviour
     [SerializeField] private Transform container;
     [SerializeField] private Dictionary<DailyMission, MissionItemView> uiMap = new();
 
-    //private void OnEnable()
-    //{
-    //    Build();
-    //}
-
     private void Start()
     {
         EventManager.MissionUpdated += OnMissionUpdated;

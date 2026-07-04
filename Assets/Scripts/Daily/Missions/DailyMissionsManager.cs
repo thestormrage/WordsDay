@@ -27,9 +27,14 @@ public class DailyMissionsManager : MonoBehaviour, IDataPersistence
     {
         string today = System.DateTime.UtcNow.ToString("yyyy-MM-dd");
 
-        if (data.dailyMissions == null || data.dailyMissionsDate != today)
+        // ƒобавили проверку на data.dailyMissions.Count == 0
+        if (data.dailyMissions == null || data.dailyMissions.Count == 0 || data.dailyMissionsDate != today)
         {
             GenerateDailyMissions();
+
+            // ќЅя«ј“≈Ћ№Ќќ синхронизируем локальные миссии с глобальным сохранением, 
+            // чтобы UI и другие скрипты видели их сразу
+            data.dailyMissions = Missions;
             data.dailyMissionsDate = today;
         }
         else

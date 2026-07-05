@@ -5,12 +5,14 @@ using TMPro;
 public class PurchaseController : MonoBehaviour
 {
     [Header("Ссылки на компоненты")]
-    [SerializeField] private StepperController linkedStepper; // Ссылка на связанный степпер
-    [SerializeField] private Button purchaseButton;            // Сама кнопка покупки
-    [SerializeField] private TextMeshProUGUI priceText;        // Текст на кнопке (где пишем цену)
+    [SerializeField] private StepperController linkedStepper;
+    [SerializeField] private Button purchaseButton;
+    [SerializeField] private TextMeshProUGUI priceText;
 
     [Header("Настройки экономики")]
-    [SerializeField] private int pricePerUnit = 25;            // Цена за 1 единицу товара
+    [SerializeField] private int pricePerUnit = 5;
+    [SerializeField] public bool isPack = false;
+    [SerializeField] public int packMultiplier = 5;
 
     private void Start()
     {
@@ -40,6 +42,10 @@ public class PurchaseController : MonoBehaviour
         int quantityToBuy = linkedStepper.currentValue;
         int finalPrice = quantityToBuy * pricePerUnit;
         priceText.text = finalPrice.ToString();
+
+        if (isPack) {
+            quantityToBuy *= packMultiplier;
+        }
 
         // 3. Делегируем проведение транзакции Менеджеру Экономики
         bool isSuccess = EconomyManager.Instance.TryPurchaseHints(quantityToBuy, finalPrice);

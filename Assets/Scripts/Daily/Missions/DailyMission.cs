@@ -4,7 +4,7 @@ public class DailyMission
     public DailyMissionTypes Type;
     public int Target;
     public int Progress;
-    public int RewardCoins = 20;
+    public int RewardCoins = 10;
     public bool RewardTaken;
 
     public bool IsCompleted => Progress >= Target;

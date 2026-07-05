@@ -31,7 +31,9 @@ public class HintPopup : MonoBehaviour
 
     void BuyHint()
     {
-        if(DataPersistenceManager.instance.gameData.coins >= hintPrice)
+        hintPrice = EconomyManager.Instance.hintPriceOnLevel;
+
+        if (DataPersistenceManager.instance.gameData.coins >= hintPrice)
         {
             DataPersistenceManager.instance.gameData.coins -= hintPrice;
             DataPersistenceManager.instance.gameData.hintCount++;

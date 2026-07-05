@@ -4,6 +4,15 @@ public class EconomyManager : MonoBehaviour
 {
     public static EconomyManager Instance { get; private set; }
 
+    [Header("Цены подсказок")]
+    public int hintPriceOnLevel = 5;
+    public int hintPriceStoreOne = 5;
+    public int hintPackPriceStore = 20;
+
+    [Header("Награды за миссии")]
+    public int rewardMissionWords = 10;
+    public int rewardMissionHintsCoins = 10;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)

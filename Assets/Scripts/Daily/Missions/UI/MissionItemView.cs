@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Reflection;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,12 +11,18 @@ public class MissionItemView : MonoBehaviour
     [SerializeField] private TMP_Text progressText;
     [SerializeField] private Button claimButton;
     [SerializeField] private GameObject claimedIcon;
+    [SerializeField] private TMP_Text CoinQuantityText;
 
     private DailyMission mission;
 
     public void Setup(DailyMission mission)
     {
         this.mission = mission;
+        mission.RewardCoins = EconomyManager.Instance.rewardMissionWords;
+        if (mission.Type == DailyMissionTypes.UseHints)
+        {
+            mission.RewardCoins = EconomyManager.Instance.rewardMissionHintsCoins;
+        }
 
         UpdateUI();
     }
@@ -23,6 +30,7 @@ public class MissionItemView : MonoBehaviour
     public void UpdateUI()
     {
         descriptionText.text = GetDescription();
+        CoinQuantityText.text = "+" + mission.RewardCoins.ToString();
         UpdateProgressText();
         claimButton.interactable = false;
 

@@ -8,13 +8,13 @@ public class StepperController : MonoBehaviour
     [Header("UI Компоненты")]
     [SerializeField] private Button minusButton;
     [SerializeField] private Button plusButton;
-    [SerializeField] public TextMeshProUGUI valueText; // Или Text, если используете старый UI
+    [SerializeField] public TextMeshProUGUI valueText;
 
     [Header("Настройки")]
     [SerializeField] public int currentValue = 10;
     [SerializeField] private int minValue = 0;
     [SerializeField] private int maxValue = 99;
-    [SerializeField] private int step = 1;
+    [SerializeField] public int step = 1;
     [SerializeField] private int pricePerUnit = 25;
 
     public event Action<int> OnValueChanged;

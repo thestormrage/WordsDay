@@ -1151,7 +1151,9 @@ MonoBehaviour:
   linkedStepper: {fileID: 532786031}
   purchaseButton: {fileID: 71315620}
   priceText: {fileID: 735525338}
-  pricePerUnit: 100
+  pricePerUnit: 20
+  isPack: 1
+  packMultiplier: 5
 --- !u!1 &72960814
 GameObject:
   m_ObjectHideFlags: 0
@@ -4160,7 +4162,7 @@ MonoBehaviour:
   minValue: 1
   maxValue: 99
   step: 1
-  pricePerUnit: 100
+  pricePerUnit: 20
 --- !u!1 &546928977
 GameObject:
   m_ObjectHideFlags: 0
@@ -6888,6 +6890,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9c6d67f4df92b264397619335c4e1b52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EconomyManager
+  hintPriceOnLevel: 5
+  hintPriceStoreOne: 5
+  hintPackPriceStore: 20
+  rewardMissionWords: 10
+  rewardMissionHintsCoins: 10
 --- !u!4 &868455757
 Transform:
   m_ObjectHideFlags: 0
@@ -12029,7 +12036,9 @@ MonoBehaviour:
   linkedStepper: {fileID: 1809647037}
   purchaseButton: {fileID: 1533674844}
   priceText: {fileID: 1084149256}
-  pricePerUnit: 25
+  pricePerUnit: 5
+  isPack: 0
+  packMultiplier: 5
 --- !u!1 &1543763360
 GameObject:
   m_ObjectHideFlags: 0
@@ -14481,7 +14490,7 @@ MonoBehaviour:
   minValue: 1
   maxValue: 99
   step: 1
-  pricePerUnit: 25
+  pricePerUnit: 5
 --- !u!1 &1823405290
 GameObject:
   m_ObjectHideFlags: 0

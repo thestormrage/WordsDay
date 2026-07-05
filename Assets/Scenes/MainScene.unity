@@ -5965,31 +5965,31 @@ MonoBehaviour:
   - _type: 0
     _amount: 0
     coins: 5
-    hints: 6
+    hints: 0
+  - _type: 0
+    _amount: 0
+    coins: 10
+    hints: 0
+  - _type: 1
+    _amount: 0
+    coins: 0
+    hints: 1
+  - _type: 0
+    _amount: 0
+    coins: 15
+    hints: 0
+  - _type: 1
+    _amount: 0
+    coins: 0
+    hints: 2
   - _type: 0
     _amount: 0
     coins: 20
-    hints: 30
+    hints: 0
   - _type: 0
     _amount: 0
-    coins: 20
-    hints: 30
-  - _type: 0
-    _amount: 0
-    coins: 20
-    hints: 30
-  - _type: 0
-    _amount: 0
-    coins: 20
-    hints: 30
-  - _type: 0
-    _amount: 0
-    coins: 20
-    hints: 30
-  - _type: 0
-    _amount: 0
-    coins: 20
-    hints: 30
+    coins: 25
+    hints: 3
 --- !u!1 &788938803
 GameObject:
   m_ObjectHideFlags: 0

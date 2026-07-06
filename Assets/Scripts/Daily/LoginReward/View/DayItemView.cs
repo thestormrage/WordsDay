@@ -12,6 +12,8 @@ public class DayItemView : MonoBehaviour
     [SerializeField] TMP_Text _hintRewardQuantity;
     [SerializeField] Button _claimButton;
     [SerializeField] GameObject _claimedIcon;
+    [SerializeField] GameObject _coinRewardContainer;
+    [SerializeField] GameObject _hintRewardContainer;
 
     public event Action ClaimClicked;
 
@@ -37,12 +39,12 @@ public class DayItemView : MonoBehaviour
 
     public void SetCointRewardQuantity(int cointRewardQuantity)
     {
-        _cointRewardQuantity.text = cointRewardQuantity.ToString();
+        _cointRewardQuantity.text = "+" + cointRewardQuantity.ToString();
     }
 
     public void SetHintRewardQuantity(int hintRewardQuantity)
     {
-        _hintRewardQuantity.text = hintRewardQuantity.ToString();
+        _hintRewardQuantity.text = "+" + hintRewardQuantity.ToString();
     }
 
     public void SetClaimable(bool canClaim)
@@ -59,5 +61,14 @@ public class DayItemView : MonoBehaviour
     public void SetClaimButtonInteractable(bool interactable)
     {
         _claimButton.gameObject.GetComponent<Button>().interactable = interactable;
+    }
+
+    public void ShowRewardByQuantity(int coinAmount, int hintAmount)
+    {
+        bool hasCoins = coinAmount > 0;
+        bool hasHints = hintAmount > 0;
+        
+        _coinRewardContainer.SetActive(hasCoins);
+        _hintRewardContainer.SetActive(hasHints);
     }
 }

@@ -54,9 +54,13 @@ public class DayPresenter : IDisposable
         _view.SetTitle("День " + _model.dayIndex);
         _view.SetCointRewardQuantity(_model.coinsAmount);
         _view.SetHintRewardQuantity(_model.hintsAmount);
-        //_view.SetClaimable(_model.isAvailable);
         _view.SetClaimedIconState(_model.isClaimed);
         _view.SetClaimButtonInteractable(!_model.isClaimed && _model.isAvailable);
+
+        if(_model.Type == DayType.Normal)
+        {
+            _view.ShowRewardByQuantity(_model.coinsAmount, _model.hintsAmount);
+        }
     }
 
     // 2. Метод для отписки (обязателен!)

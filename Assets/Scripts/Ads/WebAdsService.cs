@@ -5,7 +5,7 @@ using YG;
 public class WebAdsService : MonoBehaviour, IAdsService
 {
     private int levelsCompleted = 0;
-    private int showEveryNLevels = 3;
+    private int showEveryNLevels = 10;
 
     public void Initialize(){}
 

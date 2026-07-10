@@ -33,8 +33,8 @@ public class MenuGenerator : MonoBehaviour, IDataPersistence
         string path = Path.Combine(Application.streamingAssetsPath,"summary.txt");
         var textFile = Resources.Load<TextAsset>("summary");
         var content = textFile.text;
-        wordList = content.Split("\n");
-       
+        wordList = content.Split(new char[] { '\r', '\n' }, System.StringSplitOptions.RemoveEmptyEntries);
+
         for (int i = DataPersistenceManager.instance.gameData.currentLevel; i < DataPersistenceManager.instance.gameData.currentLevel + 10; i++)
         {
             int level = i;
@@ -77,7 +77,7 @@ public class MenuGenerator : MonoBehaviour, IDataPersistence
             DataPersistenceManager.instance.gameData.isLevelDone = false;
         }
 
-        currentWord = word;
+        currentWord = word.Trim();
         DataPersistenceManager.instance.gameData.currentWord = currentWord;
         letterCount = word.Length;
         setLevelName(level);
